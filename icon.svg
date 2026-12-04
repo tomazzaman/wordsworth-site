@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The app icon (design/wordsworth-icon.svg) with rounded corners, for browser tabs. -->
+  <clipPath id="c"><rect width="1024" height="1024" rx="230"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="1024" height="1024" fill="#0B0D10"/>
+    <rect x="225" y="276" width="492" height="82" rx="41" fill="#8E949B" fill-opacity="0.5"/>
+    <rect x="0" y="410" width="1024" height="205" fill="#262C33"/>
+    <rect x="225" y="471" width="573" height="82" rx="41" fill="#FFFFFF"/>
+    <rect x="225" y="666" width="358" height="82" rx="41" fill="#FFFFFF"/>
+  </g>
+</svg>

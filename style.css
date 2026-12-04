@@ -1,0 +1,158 @@
+/* Wordsworth's pages: the app's own look. Ink background, white text, the reading
+   band's slate behind what matters most, Barlow Condensed for titles. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/AtkinsonHyperlegibleNext.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #0b0d10;
+  --slate: #1c2127;
+  --rule: #2a3038;
+  --band: #262c33;
+  --outline: #3a424b;
+  --text: #e6e8eb;
+  --text-secondary: #b4b9bf;
+  --muted: #8e949b;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Atkinson Hyperlegible Next", -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--ink); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1.125rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Header: the icon, the name, and the three pages. */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  text-decoration: none;
+  font: 700 1.6rem/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.brand img { width: 2rem; height: 2rem; border-radius: 0.5rem; }
+
+nav { display: flex; gap: 1.25rem; }
+
+nav a, .label, footer {
+  font: 500 0.75rem/1.4 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+nav a { color: var(--muted); text-decoration: none; padding: 0.5rem 0; }
+nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+
+/* Content */
+
+h1 {
+  margin: 2.75rem 0 0.4rem;
+  font: 700 clamp(2.5rem, 9vw, 3.5rem)/0.95 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.label { color: var(--muted); margin: 0; }
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font: 600 1.5rem/1.1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  margin: 1.75rem 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+p, ul { margin: 0.6rem 0; }
+ul { padding-left: 1.25rem; }
+li { margin: 0.35rem 0; }
+li::marker { color: var(--muted); }
+
+strong { font-weight: 700; }
+
+a { color: var(--text); text-decoration-color: var(--outline); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--text); }
+
+.secondary { color: var(--text-secondary); }
+
+/* The reading band: the one thing to take away from a page sits on it, full width. */
+
+.band {
+  margin: 1.75rem -1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--band);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.band p { margin: 0; }
+.band p + p { margin-top: 0.6rem; }
+
+.email {
+  font: 700 clamp(1.4rem, 6vw, 1.9rem)/1.2 var(--display);
+  letter-spacing: 0.01em;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+footer a { color: var(--muted); }
+
+@media (min-width: 44rem) {
+  .band { margin-left: -2.5rem; margin-right: -2.5rem; padding-left: 2.5rem; padding-right: 2.5rem; border-radius: 0.25rem; }
+}
