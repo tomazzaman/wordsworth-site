@@ -126,11 +126,13 @@ a:hover { text-decoration-color: var(--text); }
 
 .secondary { color: var(--text-secondary); }
 
-/* The reading band: the one thing to take away from a page sits on it, full width. */
+/* The reading band: the one thing to take away from a page sits on it, within the
+   content's edges like everything else. */
 
 .band {
-  margin: 1.75rem -1.5rem;
-  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.25rem;
+  border-radius: 0.25rem;
   background: var(--band);
   font-size: 1.25rem;
   line-height: 1.5;
@@ -152,7 +154,3 @@ footer {
 }
 
 footer a { color: var(--muted); }
-
-@media (min-width: 44rem) {
-  .band { margin-left: -2.5rem; margin-right: -2.5rem; padding-left: 2.5rem; padding-right: 2.5rem; border-radius: 0.25rem; }
-}
